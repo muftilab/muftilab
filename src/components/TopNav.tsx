@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, Volume2, VolumeX, X } from 'lucide-react';
+import { Menu, Music, Volume2, VolumeX, X } from 'lucide-react';
 import { PageId } from '../types/mpi';
 
 interface TopNavProps {
@@ -8,6 +8,8 @@ interface TopNavProps {
   studentName: string;
   muted: boolean;
   onToggleMute: () => void;
+  musicEnabled: boolean;
+  onToggleMusic: () => void;
   overallProgress: number;
 }
 
@@ -28,6 +30,8 @@ export const TopNav: React.FC<TopNavProps> = ({
   studentName,
   muted,
   onToggleMute,
+  musicEnabled,
+  onToggleMusic,
   overallProgress,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -68,15 +72,29 @@ export const TopNav: React.FC<TopNavProps> = ({
           })}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <span className="hidden md:inline-block text-xs text-slate-400 font-mono-tech tabular-nums whitespace-nowrap">
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="hidden md:inline-block text-xs text-slate-400 font-mono-tech tabular-nums whitespace-nowrap mr-1">
             {studentName || 'Penjelajah'} · {overallProgress}%
           </span>
           <button
             type="button"
+            onClick={onToggleMusic}
+            aria-label={musicEnabled ? 'Matikan musik latar' : 'Nyalakan musik latar'}
+            title={musicEnabled ? 'Musik latar aktif (klik untuk mematikan)' : 'Musik latar mati (klik untuk menyalakan)'}
+            className={`px-2.5 py-2 rounded-lg border transition-colors min-h-[40px] flex items-center gap-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
+              musicEnabled && !muted
+                ? 'bg-cyan-500/20 border-cyan-500/60 text-cyan-200 hover:bg-cyan-500/30'
+                : 'bg-slate-800/80 border-slate-700 text-slate-400 hover:bg-slate-700'
+            }`}
+          >
+            <Music className="w-4 h-4" />
+            <span className="hidden sm:inline">Musik</span>
+          </button>
+          <button
+            type="button"
             onClick={onToggleMute}
-            aria-label={muted ? 'Aktifkan suara' : 'Bisukan suara'}
-            title={muted ? 'Aktifkan efek suara' : 'Bisukan efek suara'}
+            aria-label={muted ? 'Aktifkan suara' : 'Bisukan semua suara'}
+            title={muted ? 'Aktifkan suara' : 'Bisukan semua suara'}
             className="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer"
           >
             {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}

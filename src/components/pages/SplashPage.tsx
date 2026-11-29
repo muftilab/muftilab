@@ -1,17 +1,21 @@
 import React, { useState } from 'react';
-import { ArrowRight, Compass } from 'lucide-react';
+import { ArrowRight, Compass, Music } from 'lucide-react';
 import { EXPLORER_AVATARS } from '../../data/curriculumData';
 import { LabViewport3D } from '../LabViewport3D';
 
 interface SplashPageProps {
   initialName: string;
   initialAvatar: string;
+  musicEnabled: boolean;
+  onToggleMusic: () => void;
   onStartAdventure: (name: string, avatarId: string) => void;
 }
 
 export const SplashPage: React.FC<SplashPageProps> = ({
   initialName,
   initialAvatar,
+  musicEnabled,
+  onToggleMusic,
   onStartAdventure,
 }) => {
   const [name, setName] = useState(initialName || '');
@@ -108,14 +112,29 @@ export const SplashPage: React.FC<SplashPageProps> = ({
               </div>
             </div>
 
-            <button
-              type="submit"
-              className="w-full flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-base transition-colors min-h-[48px] cursor-pointer"
-            >
-              <Compass className="w-5 h-5" />
-              <span>Mulai Petualangan</span>
-              <ArrowRight className="w-5 h-5" />
-            </button>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="submit"
+                className="flex-1 flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-base transition-colors min-h-[48px] cursor-pointer"
+              >
+                <Compass className="w-5 h-5" />
+                <span>Mulai Petualangan</span>
+                <ArrowRight className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={onToggleMusic}
+                title={musicEnabled ? 'Musik Latar: Aktif' : 'Musik Latar: Mati'}
+                className={`px-3.5 py-3 rounded-lg border text-xs font-medium flex items-center gap-1.5 min-h-[48px] shrink-0 transition-colors cursor-pointer ${
+                  musicEnabled
+                    ? 'bg-cyan-500/15 border-cyan-400/70 text-cyan-200 hover:bg-cyan-500/25'
+                    : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500'
+                }`}
+              >
+                <Music className="w-4 h-4" />
+                <span>{musicEnabled ? 'Musik On' : 'Musik Off'}</span>
+              </button>
+            </div>
           </form>
         </div>
       </main>

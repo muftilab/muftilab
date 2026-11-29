@@ -140,7 +140,11 @@ export const MaterialsPage: React.FC<MaterialsPageProps> = ({
                   <button
                     key={mode}
                     type="button"
-                    onClick={() => setIposFlow(mode)}
+                    onClick={() => {
+                      setIposFlow(mode);
+                      if (mode === 'idle') audioSynth.playClick();
+                      else audioSynth.playDataChime(mode);
+                    }}
                     className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                       iposFlow === mode
                         ? 'bg-cyan-500 text-slate-950 font-semibold'

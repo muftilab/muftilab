@@ -37,6 +37,7 @@ const INITIAL_PROGRESS: StudentProgress = {
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>('splash');
   const [muted, setMuted] = useState(false);
+  const [musicEnabled, setMusicEnabled] = useState(true);
 
   const [progress, setProgress] = useState<StudentProgress>(() => {
     try {
@@ -58,8 +59,21 @@ export default function App() {
     }
   }, [progress]);
 
+  useEffect(() => {
+    if (currentPage === 'materials' || currentPage === 'lab3d') {
+      audioSynth.setMusicMood('explore');
+    } else if (currentPage === 'missions' || currentPage === 'evaluation') {
+      audioSynth.setMusicMood('mission');
+    } else {
+      audioSynth.setMusicMood('ambient');
+    }
+  }, [currentPage]);
+
   const navigate = (page: PageId) => {
     audioSynth.playClick();
+    if (musicEnabled && !muted) {
+      audioSynth.startMusicIfEnabled();
+    }
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setProgress((prev) =>
@@ -71,6 +85,9 @@ export default function App() {
 
   const handleStartAdventure = (name: string, avatarId: string) => {
     audioSynth.playSuccess();
+    if (musicEnabled && !muted) {
+      audioSynth.startMusicIfEnabled();
+    }
     setProgress((prev) => ({
       ...prev,
       studentName: name,
@@ -86,6 +103,16 @@ export default function App() {
     const next = !muted;
     setMuted(next);
     audioSynth.setMuted(next);
+  };
+
+  const handleToggleMusic = () => {
+    const next = !musicEnabled;
+    setMusicEnabled(next);
+    audioSynth.setMusicEnabled(next);
+    if (next && muted) {
+      setMuted(false);
+      audioSynth.setMuted(false);
+    }
   };
 
   const handleInspectComponent = (id: HardwareComponentId) => {
@@ -193,6 +220,8 @@ export default function App() {
       <SplashPage
         initialName={progress.studentName}
         initialAvatar={progress.avatarId}
+        musicEnabled={musicEnabled}
+        onToggleMusic={handleToggleMusic}
         onStartAdventure={handleStartAdventure}
       />
     );
@@ -206,6 +235,8 @@ export default function App() {
         studentName={progress.studentName || 'Penjelajah'}
         muted={muted}
         onToggleMute={handleToggleMute}
+        musicEnabled={musicEnabled}
+        onToggleMusic={handleToggleMusic}
         overallProgress={overallProgress}
       />
 

@@ -264,7 +264,11 @@ export const Lab3DPage: React.FC<Lab3DPageProps> = ({
                 <button
                   key={mode}
                   type="button"
-                  onClick={() => setIposFlow(mode)}
+                  onClick={() => {
+                    setIposFlow(mode);
+                    if (mode === 'idle') audioSynth.playClick();
+                    else audioSynth.playDataChime(mode);
+                  }}
                   className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                     iposFlow === mode
                       ? 'bg-violet-500 text-white font-semibold'
